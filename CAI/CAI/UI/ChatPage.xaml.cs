@@ -40,7 +40,7 @@ namespace CAI.UI
             }
         }
 
-        private void SendMessage()
+        private async void SendMessage()
         {
             var text = MessageInput.Text.Trim();
             if (string.IsNullOrEmpty(text)) return;
@@ -62,6 +62,21 @@ namespace CAI.UI
                 MessagesList.ScrollIntoView(_messages[_messages.Count - 1]);
             }
 
+            // Check local OS capabilities first
+            var localResponse = await CAI.Services.CommandExecutor.ExecuteCommandAsync(text);
+            if (localResponse != null)
+            {
+                _messages.Add(new ChatMessageModel
+                {
+                    Id = Guid.NewGuid(),
+                    Role = "assistant",
+                    Content = localResponse,
+                    CreatedAt = DateTime.Now,
+                });
+                if (_messages.Count > 0) MessagesList.ScrollIntoView(_messages[_messages.Count - 1]);
+                return;
+            }
+
             // TODO: Send to API and get AI response
             // For now, echo a placeholder response
             _messages.Add(new ChatMessageModel
@@ -80,14 +95,8 @@ namespace CAI.UI
 
         private void Voice_Click(object sender, RoutedEventArgs e)
         {
-            // TODO: Trigger SpeechService
-            _messages.Add(new ChatMessageModel
-            {
-                Id = Guid.NewGuid(),
-                Role = "system",
-                Content = "🎤 Voice input is not yet connected. Integration coming soon.",
-                CreatedAt = DateTime.Now,
-            });
+            var voiceWindow = new VoiceWindow();
+            voiceWindow.Activate();
         }
     }
 }

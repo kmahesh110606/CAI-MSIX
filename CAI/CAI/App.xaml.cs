@@ -20,6 +20,9 @@ namespace CAI
         public static WebSocketService WebSocket { get; } = new WebSocketService();
         public static SpeechService Speech { get; } = new SpeechService();
         public static WakeWordService WakeWord { get; } = new WakeWordService();
+        public static GlobalHotkeyService Hotkeys { get; } = new GlobalHotkeyService();
+
+        public static VoiceWindow? CurrentVoiceWindow { get; set; }
 
         public App()
         {
@@ -38,6 +41,20 @@ namespace CAI
             _window.Content = new UI.SplashPage();
             _window.SystemBackdrop = new Microsoft.UI.Xaml.Media.MicaBackdrop();
             _window.Activate();
+
+            Hotkeys.HotkeyPressed += (s, e) =>
+            {
+                _window.DispatcherQueue.TryEnqueue(() =>
+                {
+                    if (CurrentVoiceWindow == null)
+                    {
+                        CurrentVoiceWindow = new VoiceWindow();
+                    }
+                    
+                    CurrentVoiceWindow.Activate();
+                });
+            };
+            Hotkeys.Start();
         }
 
         /// <summary>Navigate to onboarding (first launch).</summary>

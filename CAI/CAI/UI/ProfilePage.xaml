@@ -8,20 +8,16 @@
     mc:Ignorable="d">
 
     <ScrollViewer Padding="24">
-        <StackPanel Spacing="24" MaxWidth="500">
+        <StackPanel Spacing="24" MaxWidth="500" HorizontalAlignment="Left">
 
             <!-- Header -->
             <StackPanel Spacing="4">
                 <TextBlock Text="PROFILE"
                            FontFamily="{StaticResource CAIHeadingFont}"
                            FontSize="24" Foreground="White" />
-                <Border Height="1" HorizontalAlignment="Left" Width="40">
+                <Border Height="2" HorizontalAlignment="Left" Width="60" CornerRadius="1">
                     <Border.Background>
-                        <LinearGradientBrush StartPoint="0,0.5" EndPoint="1,0.5">
-                            <GradientStop Color="#FF333333" Offset="0" />
-                            <GradientStop Color="#FFAAAAAA" Offset="0.5" />
-                            <GradientStop Color="#FF222222" Offset="1" />
-                        </LinearGradientBrush>
+                        <StaticResource ResourceKey="CAIBrandGradient" />
                     </Border.Background>
                 </Border>
             </StackPanel>
@@ -61,6 +57,12 @@
                         <TextBlock x:Name="JoinedDateText" Text="—" FontSize="14"
                                    Foreground="{StaticResource CAISilverBrush}" />
                     </StackPanel>
+                    
+                    <Button Content="Edit Profile" 
+                            IsEnabled="False" 
+                            ToolTipService.ToolTip="Coming soon in a future update"
+                            HorizontalAlignment="Left"
+                            Margin="0,8,0,0" />
                 </StackPanel>
             </Border>
 

@@ -5,9 +5,15 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:localUtils="using:CAI.Utils"
     mc:Ignorable="d">
 
     <Grid Background="Transparent" Padding="16">
+        <Grid.Resources>
+            <localUtils:RoleToAlignmentConverter x:Key="RoleToAlignmentConverter" />
+            <localUtils:RoleToBackgroundConverter x:Key="RoleToBackgroundConverter" />
+        </Grid.Resources>
+
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto" />
             <RowDefinition Height="*" />
@@ -22,11 +28,7 @@
                        VerticalAlignment="Center" />
             <Border Height="1" Width="30" VerticalAlignment="Center" Margin="4,0,0,0">
                 <Border.Background>
-                    <LinearGradientBrush StartPoint="0,0.5" EndPoint="1,0.5">
-                        <GradientStop Color="#FF333333" Offset="0" />
-                        <GradientStop Color="#FFAAAAAA" Offset="0.5" />
-                        <GradientStop Color="#FF222222" Offset="1" />
-                    </LinearGradientBrush>
+                    <StaticResource ResourceKey="CAIBrandGradient" />
                 </Border.Background>
             </Border>
         </StackPanel>
@@ -35,34 +37,22 @@
         <ListView x:Name="MessagesList" Grid.Row="1" SelectionMode="None">
             <ListView.ItemTemplate>
                 <DataTemplate>
-                    <Border Padding="16,12" Margin="0,4"
-                            CornerRadius="2"
+                    <Border Padding="16,12" Margin="0,8"
+                            CornerRadius="8"
                             MaxWidth="600"
-                            Background="#05FFFFFF"
+                            HorizontalAlignment="{Binding Role, Converter={StaticResource RoleToAlignmentConverter}}"
+                            Background="{Binding Role, Converter={StaticResource RoleToBackgroundConverter}}"
                             BorderBrush="#0DFFFFFF"
                             BorderThickness="1">
-                        <!-- Left metallic accent strip -->
-                        <Grid>
-                            <Border Width="2" HorizontalAlignment="Left" Margin="-12,0,0,0"
-                                    CornerRadius="1">
-                                <Border.Background>
-                                    <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
-                                        <GradientStop Color="#FF333333" Offset="0" />
-                                        <GradientStop Color="#FFAAAAAA" Offset="0.5" />
-                                        <GradientStop Color="#FF222222" Offset="1" />
-                                    </LinearGradientBrush>
-                                </Border.Background>
-                            </Border>
-                            <StackPanel Margin="4,0,0,0">
-                                <TextBlock Text="{Binding Role}" FontWeight="SemiBold" FontSize="11"
-                                           Foreground="#FF555555"
-                                           CharacterSpacing="200"
-                                           Margin="0,0,0,6" />
-                                <TextBlock Text="{Binding Content}" TextWrapping="WrapWholeWords"
-                                           Foreground="#FFEEEEEE" FontWeight="Light" FontSize="14"
-                                           LineHeight="22" />
-                            </StackPanel>
-                        </Grid>
+                        <StackPanel>
+                            <TextBlock Text="{Binding Role}" FontWeight="SemiBold" FontSize="11"
+                                       Foreground="#FF888888"
+                                       CharacterSpacing="200"
+                                       Margin="0,0,0,6" />
+                            <TextBlock Text="{Binding Content}" TextWrapping="WrapWholeWords"
+                                       Foreground="#FFEEEEEE" FontWeight="Normal" FontSize="14"
+                                       LineHeight="24" IsTextSelectionEnabled="True" />
+                        </StackPanel>
                     </Border>
                 </DataTemplate>
             </ListView.ItemTemplate>
@@ -70,11 +60,11 @@
 
         <!-- Input bar -->
         <Border Grid.Row="2" Margin="0,12,0,0"
-                Background="#05FFFFFF"
-                BorderBrush="#0DFFFFFF"
+                Background="#0AFFFFFF"
+                BorderBrush="#1AFFFFFF"
                 BorderThickness="1"
-                CornerRadius="2"
-                Padding="4">
+                CornerRadius="24"
+                Padding="12,4">
             <Grid>
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="*" />

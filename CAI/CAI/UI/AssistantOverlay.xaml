@@ -7,31 +7,49 @@
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     mc:Ignorable="d"
     Background="Transparent">
+    <Page.Resources>
+        <Storyboard x:Name="WaveformAnimation" RepeatBehavior="Forever">
+            <DoubleAnimation Storyboard.TargetName="Pill1" Storyboard.TargetProperty="Height" From="12" To="24" Duration="0:0:0.4" AutoReverse="True" />
+            <DoubleAnimation Storyboard.TargetName="Pill2" Storyboard.TargetProperty="Height" From="24" To="12" Duration="0:0:0.3" AutoReverse="True" />
+            <DoubleAnimation Storyboard.TargetName="Pill3" Storyboard.TargetProperty="Height" From="16" To="32" Duration="0:0:0.5" AutoReverse="True" />
+            <DoubleAnimation Storyboard.TargetName="Pill4" Storyboard.TargetProperty="Height" From="28" To="14" Duration="0:0:0.4" AutoReverse="True" />
+            <DoubleAnimation Storyboard.TargetName="Pill5" Storyboard.TargetProperty="Height" From="12" To="20" Duration="0:0:0.3" AutoReverse="True" />
+        </Storyboard>
+    </Page.Resources>
+    <Grid Background="Black" Padding="16,8">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="Auto" />
+            <ColumnDefinition Width="Auto" />
+            <ColumnDefinition Width="*" />
+            <ColumnDefinition Width="Auto" />
+        </Grid.ColumnDefinitions>
 
-    <Grid HorizontalAlignment="Center" VerticalAlignment="Bottom" Margin="0,0,0,80">
-        <Border CornerRadius="20" Padding="24,16" MinWidth="400"
-                Background="{ThemeResource AcrylicInAppFillColorDefaultBrush}"
-                BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
-                BorderThickness="1">
-            <StackPanel Spacing="12">
-                <!-- Status -->
-                <StackPanel Orientation="Horizontal" Spacing="8" HorizontalAlignment="Center">
-                    <ProgressRing x:Name="ListeningIndicator" IsActive="True" Width="20" Height="20" />
-                    <TextBlock x:Name="StatusText" Text="Listening..." VerticalAlignment="Center"
-                               FontWeight="SemiBold" />
-                </StackPanel>
-
-                <!-- Transcription -->
-                <TextBlock x:Name="TranscriptionText" Text="" TextWrapping="WrapWholeWords"
-                           HorizontalAlignment="Center" Opacity="0.7" TextAlignment="Center" />
-
-                <!-- Actions -->
-                <StackPanel Orientation="Horizontal" Spacing="8" HorizontalAlignment="Center">
-                    <Button Content="Cancel" Click="Cancel_Click" />
-                    <Button Content="Execute" Style="{StaticResource AccentButtonStyle}"
-                            Click="Execute_Click" x:Name="ExecuteButton" IsEnabled="False" />
-                </StackPanel>
+        <!-- CAI Logo Button (opens main window) -->
+        <Button Grid.Column="0" Click="Logo_Click" Background="Transparent" BorderThickness="0" Padding="0">
+            <StackPanel Orientation="Horizontal" Spacing="8">
+                <FontIcon Glyph="&#xE90C;" FontSize="24" Foreground="White" />
+                <TextBlock Text="CAI" FontFamily="{StaticResource CAIHeadingFont}" FontSize="20" Foreground="White" VerticalAlignment="Center" />
             </StackPanel>
-        </Border>
+        </Button>
+
+        <!-- Waveform pills -->
+        <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="4" VerticalAlignment="Center" Margin="32,0,0,0">
+            <Rectangle x:Name="Pill1" Width="4" Height="12" Fill="{StaticResource CAIBrandGradient}" RadiusX="2" RadiusY="2" />
+            <Rectangle x:Name="Pill2" Width="4" Height="24" Fill="{StaticResource CAIBrandGradient}" RadiusX="2" RadiusY="2" />
+            <Rectangle x:Name="Pill3" Width="4" Height="16" Fill="{StaticResource CAIBrandGradient}" RadiusX="2" RadiusY="2" />
+            <Rectangle x:Name="Pill4" Width="4" Height="28" Fill="{StaticResource CAIBrandGradient}" RadiusX="2" RadiusY="2" />
+            <Rectangle x:Name="Pill5" Width="4" Height="12" Fill="{StaticResource CAIBrandGradient}" RadiusX="2" RadiusY="2" />
+        </StackPanel>
+
+        <!-- Transcription Text -->
+        <TextBlock x:Name="TranscriptionText" Grid.Column="2" Text="Listening to you..." 
+                   VerticalAlignment="Center" Margin="32,0,0,0" 
+                   FontSize="16" Foreground="{StaticResource CAISilverBrush}" 
+                   TextWrapping="NoWrap" TextTrimming="CharacterEllipsis" />
+
+        <!-- Close Button -->
+        <Button Grid.Column="3" Click="Cancel_Click" Background="Transparent" BorderThickness="0">
+            <FontIcon Glyph="&#xE711;" FontSize="16" Foreground="White" />
+        </Button>
     </Grid>
 </Page>

@@ -116,9 +116,14 @@ namespace CAI.Services
         /// Store JWT tokens received from the WebView2 login flow.
         /// Called by LoginPage after the web login page posts tokens via postMessage.
         /// </summary>
-        public void SaveTokensFromWebLogin(string access, string refresh)
+        public void SaveTokensFromWebLogin(string access, string refresh, UserModel? user)
         {
             SaveTokens(access, refresh);
+            if (user != null)
+            {
+                _currentUser = user;
+                SaveUserData(user);
+            }
         }
 
         /// <summary>Refresh the access token using the stored refresh token.</summary>

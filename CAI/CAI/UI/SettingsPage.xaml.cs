@@ -38,6 +38,16 @@ namespace CAI.UI
 
             // Preferences
             VoiceToggle.IsOn = settings.VoiceEnabled;
+            
+            foreach (ComboBoxItem item in VoicePositionSelector.Items)
+            {
+                if (item.Tag?.ToString() == settings.VoiceUIPosition)
+                {
+                    VoicePositionSelector.SelectedItem = item;
+                    break;
+                }
+            }
+
             NotifToggle.IsOn = settings.NotificationsEnabled;
             AutoStartToggle.IsOn = settings.AutoStartOnBoot;
         }
@@ -69,6 +79,14 @@ namespace CAI.UI
         private void VoiceToggle_Toggled(object sender, RoutedEventArgs e)
         {
             App.Config.UpdateSetting(s => s.VoiceEnabled = VoiceToggle.IsOn);
+        }
+
+        private void VoicePositionSelector_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            if (VoicePositionSelector.SelectedItem is ComboBoxItem item)
+            {
+                App.Config.UpdateSetting(s => s.VoiceUIPosition = item.Tag?.ToString() ?? "taskbar");
+            }
         }
 
         private void NotifToggle_Toggled(object sender, RoutedEventArgs e)

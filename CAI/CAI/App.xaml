@@ -39,10 +39,17 @@
             <SolidColorBrush x:Key="CAISilverBrush" Color="{StaticResource CAISilver}" />
             <SolidColorBrush x:Key="CAIWhiteBrush" Color="{StaticResource CAIWhite}" />
 
+            <!-- Brand Gradient (Blue Accent matching website) -->
+            <LinearGradientBrush x:Key="CAIBrandGradient" StartPoint="0,0.5" EndPoint="1,0.5">
+                <GradientStop Color="#FF007BFF" Offset="0.0" />
+                <GradientStop Color="#FF00A4EF" Offset="0.5" />
+                <GradientStop Color="#FF222222" Offset="1.0" />
+            </LinearGradientBrush>
+
             <!-- Metallic Gradient Brush (vertical accent strip) -->
             <LinearGradientBrush x:Key="CAIMetallicGradient" StartPoint="0,0" EndPoint="0,1">
-                <GradientStop Color="#FF333333" Offset="0.0" />
-                <GradientStop Color="#FFAAAAAA" Offset="0.5" />
+                <GradientStop Color="#FF007BFF" Offset="0.0" />
+                <GradientStop Color="#FF00A4EF" Offset="0.5" />
                 <GradientStop Color="#FF222222" Offset="1.0" />
             </LinearGradientBrush>
 

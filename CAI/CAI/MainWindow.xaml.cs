@@ -15,6 +15,11 @@ namespace CAI
             // Set title bar
             Title = "CAI — Your AI Assistant";
             ExtendsContentIntoTitleBar = true;
+            
+            // Set pure black/white background based on theme
+            var isDark = Application.Current.RequestedTheme == ApplicationTheme.Dark;
+            RootGrid.Background = new Microsoft.UI.Xaml.Media.SolidColorBrush(
+                isDark ? Microsoft.UI.Colors.Black : Microsoft.UI.Colors.White);
 
             // Navigate to chat page by default
             ContentFrame.Navigate(typeof(UI.ChatPage));

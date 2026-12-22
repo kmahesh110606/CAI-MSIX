@@ -10,6 +10,11 @@ namespace CAI.UI
         public AssistantOverlay()
         {
             InitializeComponent();
+            
+            this.Loaded += (s, e) =>
+            {
+                WaveformAnimation.Begin();
+            };
 
             // Subscribe to speech events
             App.Speech.OnTranscription += (s, text) =>
@@ -18,34 +23,36 @@ namespace CAI.UI
                 {
                     _transcription = text;
                     TranscriptionText.Text = text;
-                    ExecuteButton.IsEnabled = !string.IsNullOrEmpty(text);
-                    StatusText.Text = "Ready";
-                    ListeningIndicator.IsActive = false;
+                    
+                    // Auto-execute if finished
+                    if (!string.IsNullOrEmpty(text) && text.EndsWith("."))
+                    {
+                        _ = ExecuteCommandAsync(text);
+                    }
                 });
             };
         }
 
-        private async void Execute_Click(object sender, RoutedEventArgs e)
+        private async System.Threading.Tasks.Task ExecuteCommandAsync(string text)
         {
-            if (string.IsNullOrEmpty(_transcription)) return;
-
-            StatusText.Text = "Executing...";
-            ExecuteButton.IsEnabled = false;
-
-            var (success, result) = await App.TaskExecutor.ExecuteAsync(_transcription, "system");
-
-            StatusText.Text = success ? "Done ✓" : "Failed ✗";
-            TranscriptionText.Text = result;
-
-            // Auto-close after 2 seconds
-            await System.Threading.Tasks.Task.Delay(2000);
-            // The parent window should close this overlay
+            var (success, result) = await App.TaskExecutor.ExecuteAsync(text, "system");
+            TranscriptionText.Text = success ? "Done." : "Failed.";
+            
+            await System.Threading.Tasks.Task.Delay(1500);
+            Cancel_Click(this, new RoutedEventArgs());
         }
 
         private void Cancel_Click(object sender, RoutedEventArgs e)
         {
             _ = App.Speech.StopListeningAsync();
-            // The parent window should close this overlay
+            App.CurrentVoiceWindow?.Close();
+            App.CurrentVoiceWindow = null;
+        }
+
+        private void Logo_Click(object sender, RoutedEventArgs e)
+        {
+            App.NavigateToMainWindow();
+            Cancel_Click(sender, e);
         }
     }
 }

@@ -11,6 +11,7 @@ namespace CAI.Models
         public string Theme { get; set; } = "dark";
         public string ServerUrl { get; set; } = "http://127.0.0.1:8000";
         public bool VoiceEnabled { get; set; } = true;
+        public string VoiceUIPosition { get; set; } = "taskbar";
         public bool NotificationsEnabled { get; set; } = true;
         public string WakeWord { get; set; } = "Hey CAI";
         public string PreferredModel { get; set; } = "phi-3-mini-onnx";

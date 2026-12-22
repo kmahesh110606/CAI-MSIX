@@ -37,6 +37,10 @@ namespace CAI.UI
                 // Ensure the WebView2 core environment is ready
                 await LoginWebView.EnsureCoreWebView2Async();
 
+                // Disable devtools and context menus for security
+                LoginWebView.CoreWebView2.Settings.AreDevToolsEnabled = false;
+                LoginWebView.CoreWebView2.Settings.AreDefaultContextMenusEnabled = false;
+
                 // Listen for messages from the web page (LOGIN_SUCCESS)
                 LoginWebView.CoreWebView2.WebMessageReceived += OnWebMessageReceived;
 
@@ -70,25 +74,38 @@ namespace CAI.UI
         {
             try
             {
-                var messageJson = args.WebMessageAsJson;
+                string messageJson;
+                try
+                {
+                    messageJson = args.TryGetWebMessageAsString();
+                }
+                catch
+                {
+                    messageJson = args.WebMessageAsJson;
+                }
+                
                 var message = Newtonsoft.Json.JsonConvert.DeserializeObject<WebLoginMessage>(messageJson);
 
                 if (message != null && message.Type == "LOGIN_SUCCESS"
                     && !string.IsNullOrEmpty(message.Access)
                     && !string.IsNullOrEmpty(message.Refresh))
                 {
-                    // Store tokens
-                    App.Auth.SaveTokensFromWebLogin(message.Access, message.Refresh);
+                    // Store tokens and user
+                    App.Auth.SaveTokensFromWebLogin(message.Access, message.Refresh, message.User);
 
-                    // Route based on model setup state
-                    if (!App.Config.IsModelSetupComplete)
+                    // Route based on model setup state, deferred to next UI cycle
+                    // to prevent WebView2 from throwing when destroyed during its own event.
+                    DispatcherQueue.TryEnqueue(() =>
                     {
-                        App.NavigateToSetup();
-                    }
-                    else
-                    {
-                        App.NavigateToMainWindow();
-                    }
+                        if (!App.Config.IsModelSetupComplete)
+                        {
+                            App.NavigateToSetup();
+                        }
+                        else
+                        {
+                            App.NavigateToMainWindow();
+                        }
+                    });
                 }
             }
             catch (Exception)
@@ -124,6 +141,9 @@ namespace CAI.UI
 
             [Newtonsoft.Json.JsonProperty("refresh")]
             public string Refresh { get; set; } = string.Empty;
+
+            [Newtonsoft.Json.JsonProperty("user")]
+            public Models.UserModel? User { get; set; }
         }
     }
 }
